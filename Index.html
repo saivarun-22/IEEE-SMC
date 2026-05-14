@@ -1,0 +1,745 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>IEEE SMC RGM College</title>
+
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Poppins:wght@500;600;700&display=swap" rel="stylesheet">
+
+  <!-- Font Awesome -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css"/>
+
+  <style>
+
+    *{
+      margin:0;
+      padding:0;
+      box-sizing:border-box;
+      scroll-behavior:smooth;
+    }
+
+    body{
+      font-family:'Inter',sans-serif;
+      background:#07111F;
+      color:white;
+      overflow-x:hidden;
+    }
+
+    a{
+      text-decoration:none;
+      color:white;
+    }
+
+    img{
+      width:100%;
+      display:block;
+    }
+
+    section{
+      padding:80px 10%;
+    }
+
+    h1,h2,h3{
+      font-family:'Poppins',sans-serif;
+    }
+
+    .section-title{
+      text-align:center;
+      font-size:40px;
+      margin-bottom:50px;
+      color:#00AEEF;
+    }
+
+    /* NAVBAR */
+
+    nav{
+      width:100%;
+      height:80px;
+      display:flex;
+      justify-content:space-between;
+      align-items:center;
+      padding:0 10%;
+      position:fixed;
+      top:0;
+      left:0;
+      background:rgba(0,0,0,0.3);
+      backdrop-filter:blur(10px);
+      z-index:1000;
+    }
+
+    .logo{
+      font-size:24px;
+      font-weight:700;
+      color:#00AEEF;
+    }
+
+    nav ul{
+      display:flex;
+      list-style:none;
+      gap:30px;
+    }
+
+    nav ul li a{
+      transition:0.3s;
+    }
+
+    nav ul li a:hover{
+      color:#00AEEF;
+    }
+
+    .join-btn{
+      padding:10px 20px;
+      background:#00AEEF;
+      border-radius:30px;
+      color:#07111F;
+      font-weight:600;
+      transition:0.3s;
+    }
+
+    .join-btn:hover{
+      transform:translateY(-3px);
+    }
+
+    /* HERO */
+
+    .hero{
+      min-height:100vh;
+      display:flex;
+      align-items:center;
+      justify-content:space-between;
+      gap:50px;
+      background:
+      radial-gradient(circle at top right,#00aeef33,transparent 40%),
+      radial-gradient(circle at bottom left,#00629b55,transparent 40%);
+    }
+
+    .hero-content{
+      flex:1;
+    }
+
+    .hero-content h1{
+      font-size:60px;
+      line-height:1.2;
+      margin-bottom:20px;
+    }
+
+    .hero-content p{
+      color:#B0BEC5;
+      line-height:1.8;
+      margin-bottom:30px;
+      max-width:600px;
+    }
+
+    .hero-buttons{
+      display:flex;
+      gap:20px;
+    }
+
+    .btn{
+      padding:14px 28px;
+      border-radius:30px;
+      font-weight:600;
+      transition:0.3s;
+    }
+
+    .primary-btn{
+      background:#00AEEF;
+      color:#07111F;
+    }
+
+    .secondary-btn{
+      border:1px solid #00AEEF;
+    }
+
+    .btn:hover{
+      transform:translateY(-5px);
+    }
+
+    .hero-image{
+      flex:1;
+    }
+
+    .hero-image img{
+      border-radius:20px;
+      box-shadow:0 0 40px rgba(0,174,239,0.3);
+    }
+
+    /* ABOUT */
+
+    .about-container{
+      display:flex;
+      gap:50px;
+      align-items:center;
+      flex-wrap:wrap;
+    }
+
+    .about-image,
+    .about-content{
+      flex:1;
+    }
+
+    .about-content p{
+      line-height:1.8;
+      color:#B0BEC5;
+      margin-bottom:20px;
+    }
+
+    .domains{
+      display:grid;
+      grid-template-columns:repeat(auto-fit,minmax(180px,1fr));
+      gap:20px;
+      margin-top:30px;
+    }
+
+    .domain-card{
+      background:rgba(255,255,255,0.05);
+      padding:25px;
+      border-radius:15px;
+      text-align:center;
+      transition:0.3s;
+      border:1px solid rgba(255,255,255,0.1);
+    }
+
+    .domain-card:hover{
+      transform:translateY(-10px);
+      border-color:#00AEEF;
+    }
+
+    .domain-card i{
+      font-size:35px;
+      color:#00AEEF;
+      margin-bottom:15px;
+    }
+
+    /* STATS */
+
+    .stats{
+      background:#0d1727;
+    }
+
+    .stats-container{
+      display:grid;
+      grid-template-columns:repeat(auto-fit,minmax(200px,1fr));
+      gap:30px;
+    }
+
+    .stat-card{
+      background:rgba(255,255,255,0.05);
+      padding:40px;
+      border-radius:20px;
+      text-align:center;
+      transition:0.3s;
+    }
+
+    .stat-card:hover{
+      transform:translateY(-10px);
+      box-shadow:0 0 25px rgba(0,174,239,0.2);
+    }
+
+    .stat-card h2{
+      font-size:50px;
+      color:#00AEEF;
+      margin-bottom:10px;
+    }
+
+    /* EVENTS */
+
+    .events-container{
+      display:grid;
+      grid-template-columns:repeat(auto-fit,minmax(300px,1fr));
+      gap:30px;
+    }
+
+    .event-card{
+      background:rgba(255,255,255,0.05);
+      border-radius:20px;
+      overflow:hidden;
+      transition:0.3s;
+    }
+
+    .event-card:hover{
+      transform:translateY(-10px);
+    }
+
+    .event-content{
+      padding:25px;
+    }
+
+    .event-content h3{
+      margin-bottom:10px;
+    }
+
+    .event-content p{
+      color:#B0BEC5;
+      margin-bottom:20px;
+    }
+
+    .event-btn{
+      display:inline-block;
+      padding:10px 20px;
+      background:#00AEEF;
+      border-radius:30px;
+      color:#07111F;
+      font-weight:600;
+    }
+
+    /* GALLERY */
+
+    .gallery-grid{
+      display:grid;
+      grid-template-columns:repeat(auto-fit,minmax(250px,1fr));
+      gap:20px;
+    }
+
+    .gallery-grid img{
+      border-radius:20px;
+      height:250px;
+      object-fit:cover;
+      transition:0.3s;
+    }
+
+    .gallery-grid img:hover{
+      transform:scale(1.05);
+    }
+
+    /* TEAM */
+
+    .team-container{
+      display:grid;
+      grid-template-columns:repeat(auto-fit,minmax(250px,1fr));
+      gap:30px;
+    }
+
+    .team-card{
+      background:rgba(255,255,255,0.05);
+      padding:30px;
+      border-radius:20px;
+      text-align:center;
+      transition:0.3s;
+    }
+
+    .team-card:hover{
+      transform:translateY(-10px);
+    }
+
+    .team-card img{
+      width:140px;
+      height:140px;
+      border-radius:50%;
+      object-fit:cover;
+      margin:auto;
+      margin-bottom:20px;
+      border:4px solid #00AEEF;
+    }
+
+    .team-card h3{
+      margin-bottom:10px;
+    }
+
+    .team-card p{
+      color:#B0BEC5;
+      margin-bottom:15px;
+    }
+
+    .socials{
+      display:flex;
+      justify-content:center;
+      gap:15px;
+    }
+
+    .socials i{
+      color:#00AEEF;
+      transition:0.3s;
+    }
+
+    .socials i:hover{
+      transform:scale(1.2);
+    }
+
+    /* CONTACT */
+
+    .contact{
+      background:#0d1727;
+    }
+
+    .contact-container{
+      display:grid;
+      grid-template-columns:repeat(auto-fit,minmax(300px,1fr));
+      gap:40px;
+    }
+
+    .contact-form input,
+    .contact-form textarea{
+      width:100%;
+      padding:15px;
+      margin-bottom:20px;
+      border:none;
+      border-radius:10px;
+      background:rgba(255,255,255,0.08);
+      color:white;
+    }
+
+    .contact-form button{
+      padding:14px 28px;
+      border:none;
+      background:#00AEEF;
+      color:#07111F;
+      border-radius:30px;
+      font-weight:600;
+      cursor:pointer;
+    }
+
+    /* FOOTER */
+
+    footer{
+      padding:30px 10%;
+      text-align:center;
+      background:#050b14;
+      color:#B0BEC5;
+    }
+
+    /* RESPONSIVE */
+
+    @media(max-width:900px){
+
+      nav ul{
+        display:none;
+      }
+
+      .hero{
+        flex-direction:column;
+        text-align:center;
+        padding-top:120px;
+      }
+
+      .hero-content h1{
+        font-size:42px;
+      }
+
+      .hero-buttons{
+        justify-content:center;
+      }
+
+      .about-container{
+        flex-direction:column;
+      }
+
+    }
+    /* Vision Mission Objectives */
+
+.vmo-container{
+  display:grid;
+  grid-template-columns:repeat(auto-fit,minmax(300px,1fr));
+  gap:30px;
+  margin-bottom:70px;
+}
+
+.vmo-card{
+  background:rgba(255,255,255,0.05);
+  padding:30px;
+  border-radius:20px;
+  border:1px solid rgba(255,255,255,0.1);
+  transition:0.3s;
+}
+
+.vmo-card:hover{
+  transform:translateY(-10px);
+  border-color:#00AEEF;
+  box-shadow:0 0 20px rgba(0,174,239,0.2);
+}
+
+.vmo-card h3{
+  color:#00AEEF;
+  margin-bottom:20px;
+  font-size:28px;
+}
+
+.vmo-card p,
+.vmo-card li{
+  color:#B0BEC5;
+  line-height:1.8;
+}
+
+.vmo-card ul{
+  padding-left:20px;
+}
+/* ABOUT INTRO */
+
+.about-intro{
+  max-width:1100px;
+  margin:0 auto 60px auto;
+  padding:40px;
+  background:rgba(255,255,255,0.05);
+  border-radius:20px;
+  border:1px solid rgba(255,255,255,0.08);
+  box-shadow:0 0 20px rgba(0,174,239,0.08);
+}
+
+.about-intro p{
+  color:#B0BEC5;
+  line-height:2;
+  text-align:justify;
+  font-size:17px;
+  margin-bottom:25px;
+}
+
+.about-intro p:last-child{
+  margin-bottom:0;
+}   
+/* EVENTS LIST */
+
+.events-list{
+  max-width:1000px;
+  margin:auto;
+  background:rgba(255,255,255,0.05);
+  padding:40px;
+  border-radius:20px;
+  border:1px solid rgba(255,255,255,0.08);
+}
+
+.events-list ul{
+  list-style:disc;
+  padding-left:20px;
+}
+
+.events-list li{
+  margin-bottom:25px;
+  font-size:18px;
+  line-height:1.8;
+  color:white;
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  gap:20px;
+  border-bottom:1px solid rgba(255,255,255,0.08);
+  padding-bottom:15px;
+}
+
+.events-list li:last-child{
+  margin-bottom:0;
+  border-bottom:none;
+}
+
+.events-list a{
+  color:#00AEEF;
+  font-weight:600;
+  white-space:nowrap;
+  transition:0.3s;
+}
+
+.events-list a:hover{
+  color:white;
+}
+.logo {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.logo img {
+  width: 40px;
+  height: auto;
+}
+
+  </style>
+</head>
+
+<body>
+
+  <!-- NAVBAR -->
+
+  <nav>
+   
+    <div class="logo">
+      <img src="./images/logo.png" alt="IEEE SMC logo">
+    <span>IEEE SMC Society</span>
+    </div>
+
+    <ul>
+      <li><a href="#home">Home</a></li>
+      <li><a href="#about">About</a></li>
+      <li><a href="#events">Events</a></li>
+      <li><a href="/gallery.html">Gallery</a></li>
+      <li><a href="./team.html">Team</a></li>
+
+    </ul>
+
+
+  </nav>
+
+  <!-- HERO -->
+
+
+  <!-- ABOUT -->
+
+  <section id="about">
+
+  <h2 class="section-title">About IEEE SMC</h2>
+
+  <div class="about-intro">
+
+    <p>
+      The IEEE Systems, Man, and Cybernetics (SMC) Society Student Chapter at
+      RGM College of Engineering and Technology, Nandyal is a dynamic technical
+      community committed to fostering innovation, research, leadership, and
+      practical learning among students. The chapter functions under the guidance
+      of IEEE and provides a platform for aspiring engineers to explore emerging
+      technologies and develop industry-oriented skills.
+    </p>
+
+    <p>
+      IEEE SMC RGM actively organizes workshops, seminars, technical events,
+      hackathons, guest lectures, and hands-on training sessions in domains such as
+      Artificial Intelligence, Cyber Security, Robotics, Internet of Things (IoT),
+      Data Science, and Automation Systems. Through these activities, students gain
+      valuable technical exposure, teamwork experience, leadership abilities, and
+      professional networking opportunities.
+    </p>
+
+    <p>
+      The chapter aims to inspire students to become innovative thinkers,
+      problem-solvers, and future technology leaders by encouraging creativity,
+      collaboration, and continuous learning. IEEE SMC RGM serves as a bridge
+      between academic knowledge and real-world technological advancements, helping
+      students stay updated with modern industry trends and research developments.
+    </p>
+
+  </div>
+
+  <!-- Vision Mission Objectives -->
+
+  <div class="vmo-container">
+
+    <div class="vmo-card">
+      <h3>Vision</h3>
+
+      <p>
+        To empower students with technical knowledge, innovation,
+        leadership, and research skills in the fields of Systems,
+        Man, and Cybernetics for building a technologically
+        advanced society.
+      </p>
+    </div>
+
+    <div class="vmo-card">
+      <h3>Mission</h3>
+
+      <ul>
+        <li>To organize quality technical events and workshops.</li>
+        <li>To promote research and innovation culture among students.</li>
+        <li>To provide hands-on exposure to emerging technologies.</li>
+        <li>To encourage collaboration between students, faculty, and industry experts.</li>
+        <li>To develop leadership and professional skills through IEEE activities.</li>
+      </ul>
+    </div>
+
+    <div class="vmo-card">
+      <h3>Objectives</h3>
+
+      <ul>
+        <li>Enhance technical awareness among students.</li>
+        <li>Conduct seminars and workshops on advanced technologies.</li>
+        <li>Promote IEEE membership and professional networking.</li>
+        <li>Encourage participation in research and project development.</li>
+        <li>Support students in building practical and industry-oriented skills.</li>
+      </ul>
+    </div>
+
+  </div>
+  <!-- UPCOMING EVENTS -->
+
+<section id="events">
+
+  <h2 class="section-title">Upcoming Events</h2>
+
+  <div class="events-list">
+
+    <ul>
+
+      <li>
+        Cyber Shield 2K26: Ethical Hacking Awareness Workshop
+        <a href="./images/Activity 1.pdf" target="_blank">
+          Click Here
+        </a>
+      </li>
+
+      <li>
+        AI Revolution in Cyber Security
+        <a href="./images/Activity 2.pdf" target="_blank">
+          Click Here
+        </a>
+      </li>
+
+      <li>
+        Code Clash 2K26 – Competitive Programming Contest
+        <a href="./images/Activity 3.pdf" target="_blank">
+          Click Here
+        </a>
+      </li>
+
+      <li>
+        Digital Forensics Bootcamp
+        <a href="./images/Activity 4.pdf" target="_blank">
+          Click Here
+        </a>
+      </li>
+
+      <li>
+        Startup Success Roadmap for Engineers
+        <a href="./images/Activity 5.pdf" target="_blank">
+          Click Here
+        </a>
+      </li>
+
+      <li>
+        Hackathon 2K26 – Secure Future
+        <a href="./images/Activity 6.pdf" target="_blank">
+          Click Here
+        </a>
+      </li>
+
+      <li>
+        Resume Building & Interview Skills Workshop
+        <a href="./images/Activity 7.pdf" target="_blank">
+          Click Here
+        </a>
+      </li>
+
+      <li>
+        Women in Technology Leadership Talk
+        <a href="./images/Activity 8.pdf" target="_blank">
+          Click Here
+        </a>
+      </li>
+
+      <li>
+        Cloud Security Essentials Workshop
+        <a href="./images/Activity 9.pdf" target="_blank">
+          Click Here
+        </a>
+      </li>
+
+      <li>
+        Tech Fest 2K26 – Innovation Expo
+        <a href="./images/Activity 10.pdf" target="_blank">
+          Click Here
+        </a>
+      </li>
+
+    </ul>
+
+  </div>
+
+</section>
+  
+  <!-- FOOTER -->
+
+  <footer>
+    © 2026 IEEE SMC Student Chapter | RGM College of Engineering and Technology
+  </footer>
+
+</body>
+</html>

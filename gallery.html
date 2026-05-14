@@ -1,0 +1,786 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>IEEE SMC Gallery | RGM College</title>
+
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&family=Inter:wght@300;400;500&display=swap" rel="stylesheet">
+
+  <!-- Font Awesome -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css"/>
+
+  <style>
+
+    *{
+      margin:0;
+      padding:0;
+      box-sizing:border-box;
+    }
+
+    body{
+      background:#07111F;
+      color:white;
+      font-family:'Inter',sans-serif;
+    }
+
+    a{
+      text-decoration:none;
+      color:white;
+    }
+
+    img{
+      width:100%;
+      display:block;
+    }
+
+    /* NAVBAR */
+
+    nav{
+      width:100%;
+      height:80px;
+      display:flex;
+      justify-content:space-between;
+      align-items:center;
+      padding:0 8%;
+      background:rgba(0,0,0,0.3);
+      backdrop-filter:blur(10px);
+      position:sticky;
+      top:0;
+      z-index:1000;
+    }
+
+    .logo{
+      font-size:26px;
+      font-weight:700;
+      color:#00AEEF;
+      font-family:'Poppins',sans-serif;
+    }
+
+    nav ul{
+      display:flex;
+      gap:30px;
+      list-style:none;
+    }
+
+    nav ul li a:hover{
+      color:#00AEEF;
+    }
+
+    /* HERO */
+
+    .hero{
+      padding:100px 8% 70px;
+      text-align:center;
+      background:
+      radial-gradient(circle at top right,#00aeef33,transparent 40%),
+      radial-gradient(circle at bottom left,#00629b55,transparent 40%);
+    }
+
+    .hero h1{
+      font-size:55px;
+      color:#00AEEF;
+      margin-bottom:20px;
+      font-family:'Poppins',sans-serif;
+    }
+
+    .hero p{
+      max-width:850px;
+      margin:auto;
+      line-height:1.9;
+      color:#B0BEC5;
+      font-size:18px;
+    }
+
+    /* GALLERY */
+
+    .gallery-section{
+      padding:80px 8%;
+    }
+
+    .gallery-grid{
+      display:grid;
+      grid-template-columns:repeat(auto-fit,minmax(320px,1fr));
+      gap:35px;
+    }
+
+    .event-card{
+      background:rgba(255,255,255,0.05);
+      border-radius:20px;
+      overflow:hidden;
+      border:1px solid rgba(255,255,255,0.08);
+      transition:0.4s;
+      cursor:pointer;
+    }
+
+    .event-card:hover{
+      transform:translateY(-10px);
+      border-color:#00AEEF;
+      box-shadow:0 0 25px rgba(0,174,239,0.2);
+    }
+
+    .event-image{
+      height:250px;
+      overflow:hidden;
+    }
+
+    .event-image img{
+      height:100%;
+      object-fit:cover;
+      transition:0.4s;
+    }
+
+    .event-card:hover img{
+      transform:scale(1.08);
+    }
+
+    .event-content{
+      padding:25px;
+    }
+
+    .event-content h3{
+      font-size:24px;
+      color:#00AEEF;
+      margin-bottom:15px;
+      font-family:'Poppins',sans-serif;
+    }
+
+    .event-content p{
+      line-height:1.8;
+      color:#B0BEC5;
+    }
+
+    /* MODAL */
+
+    .modal{
+      display:none;
+      position:fixed;
+      z-index:2000;
+      left:0;
+      top:0;
+      width:100%;
+      height:100%;
+      overflow:auto;
+      background:rgba(0,0,0,0.85);
+      padding:40px 5%;
+    }
+
+    .modal-content{
+      background:#0d1727;
+      border-radius:25px;
+      padding:40px;
+      max-width:1200px;
+      margin:auto;
+      position:relative;
+      border:1px solid rgba(255,255,255,0.08);
+    }
+
+    .close{
+      position:absolute;
+      right:25px;
+      top:20px;
+      font-size:35px;
+      color:#00AEEF;
+      cursor:pointer;
+    }
+
+    .modal-content h2{
+      color:#00AEEF;
+      margin-bottom:25px;
+      font-size:38px;
+      font-family:'Poppins',sans-serif;
+    }
+
+    .modal-content p{
+      color:#D6D6D6;
+      line-height:2;
+      margin-bottom:35px;
+      text-align:justify;
+    }
+
+    .modal-gallery{
+      display:grid;
+      grid-template-columns:repeat(auto-fit,minmax(250px,1fr));
+      gap:20px;
+    }
+
+    .modal-gallery img{
+      height:220px;
+      object-fit:cover;
+      border-radius:15px;
+      transition:0.3s;
+    }
+
+    .modal-gallery img:hover{
+      transform:scale(1.03);
+    }
+
+    /* FOOTER */
+
+    footer{
+      text-align:center;
+      padding:30px;
+      background:#050b14;
+      color:#B0BEC5;
+      margin-top:50px;
+    }
+
+    /* RESPONSIVE */
+
+    @media(max-width:900px){
+
+      nav ul{
+        display:none;
+      }
+
+      .hero h1{
+        font-size:40px;
+      }
+
+      .modal-content{
+        padding:25px;
+      }
+
+      .modal-content h2{
+        font-size:30px;
+      }
+
+    }
+    .logo {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.logo img {
+  width: 40px;
+  height: auto;
+}
+
+  </style>
+</head>
+
+<body>
+
+  <!-- NAVBAR -->
+
+  <nav>
+
+   <div class="logo">
+      <img src="./images/logo.png" alt="IEEE SMC logo">
+    <span>IEEE SMC Society</span>
+    </div>
+
+    <ul>
+      <li><a href="index.html">Home</a></li>
+      <li><a href="#">Gallery</a></li>
+      <li><a href="./Index.html#events">Events</a></li>
+      <li><a href="./team.html">Team</a></li>
+    </ul>
+
+  </nav>
+
+  <!-- HERO -->
+
+  <section class="hero">
+
+    <h1>IEEE SMC Activities Gallery</h1>
+
+  </section>
+
+  <!-- GALLERY -->
+
+  <section class="gallery-section">
+
+    <div class="gallery-grid">
+
+
+       <!-- ========================= -->
+<!-- EVENT CARD 1 -->
+<!-- ========================= -->
+
+<div class="event-card" onclick="openModal('modal1')">
+
+  <div class="event-image">
+
+    <!-- REPLACE EVENT 1 COVER IMAGE BELOW -->
+    <img src="images/event1-cover.jpg" alt="Event 1">
+
+  </div>
+
+  <div class="event-content">
+    <h3>AWARENESS ON CYBER SECURITY PRACTICES</h3>
+  </div>
+
+</div>
+
+
+<!-- ========================= -->
+<!-- EVENT CARD 2 -->
+<!-- ========================= -->
+
+<div class="event-card" onclick="openModal('modal2')">
+
+  <div class="event-image">
+
+    <!-- REPLACE EVENT 2 COVER IMAGE BELOW -->
+    <img src="images/event2-cover.png" alt="Event 2">
+
+  </div>
+
+  <div class="event-content">
+    <h3>SQL DATA EXTRACTION: TECHNIQUES & BEST PRACTICES</h3>
+  </div>
+
+</div>
+
+
+<!-- ========================= -->
+<!-- EVENT CARD 3 -->
+<!-- ========================= -->
+
+<div class="event-card" onclick="openModal('modal3')">
+
+  <div class="event-image">
+
+    <!-- REPLACE EVENT 3 COVER IMAGE BELOW -->
+    <img src="images/event3-cover.png" alt="Event 3">
+
+  </div>
+
+  <div class="event-content">
+    <h3>THE DARK SIDE OF FOG: SECURITY RISKS</h3>
+  </div>
+
+</div>
+
+
+<!-- ========================= -->
+<!-- EVENT CARD 4 -->
+<!-- ========================= -->
+
+<div class="event-card" onclick="openModal('modal4')">
+
+  <div class="event-image">
+
+    <!-- REPLACE EVENT 4 COVER IMAGE BELOW -->
+    <img src="images/event4-cover.jpg" alt="Event 4">
+
+  </div>
+
+  <div class="event-content">
+    <h3>Technical Quiz</h3>
+  </div>
+
+</div>
+
+
+<!-- ========================= -->
+<!-- EVENT CARD 5 -->
+<!-- ========================= -->
+
+<div class="event-card" onclick="openModal('modal5')">
+
+  <div class="event-image">
+
+    <!-- REPLACE EVENT 5 COVER IMAGE BELOW -->
+    <img src="images/event5-cover.png" alt="Event 5">
+
+  </div>
+
+  <div class="event-content">
+    <h3>BLOCKCHAIN UNLOCKED: FOUNDATIONS, APLLICATIONS AND REAL-TIME INDUSTRY USE CASES</h3>
+  </div>
+
+</div>
+
+
+<!-- ========================= -->
+<!-- EVENT CARD 6 -->
+<!-- ========================= -->
+
+<div class="event-card" onclick="openModal('modal6')">
+
+  <div class="event-image">
+
+    <!-- REPLACE EVENT 6 COVER IMAGE BELOW -->
+    <img src="images/event6-cover.png" alt="Event 6">
+
+  </div>
+
+  <div class="event-content">
+    <h3>Webinar Session: “Predictive Care: The Future of Health Analytics” </h3>
+  </div>
+
+</div>
+
+
+<!-- ========================= -->
+<!-- EVENT CARD 7 -->
+<!-- ========================= -->
+
+<div class="event-card" onclick="openModal('modal7')">
+
+  <div class="event-image">
+
+    <!-- REPLACE EVENT 7 COVER IMAGE BELOW -->
+    <img src="images/event7-cover.jpg" alt="Event 7">
+
+  </div>
+
+  <div class="event-content">
+    <h3>Webinar Session: “Cloud Computing 
+for Modern Enterprises: Challenges and 
+Opportunities”  </h3>
+  </div>
+
+</div>
+
+
+</div> <!-- gallery-grid ends -->
+
+</section> 
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<!-- ====================================================== -->
+<!-- ===================== MODAL 1 ======================== -->
+<!-- ====================================================== -->
+
+<div id="modal1" class="modal">
+
+  <div class="modal-content">
+
+    <span class="close" onclick="closeModal('modal1')">&times;</span>
+
+    <h2>AWARENESS ON CYBER SECURITY PRACTICES</h2>
+
+    <p>
+      “Awareness On Cyber Security Practices” was successfully conducted by student volunteers for junior college students with the objective of creating awareness about safe and responsible use of digital technologies
+    </p>
+
+    <div class="modal-gallery">
+
+      <!-- REPLACE EVENT 1 IMAGE 1 -->
+      <img src="images/event1-1.jpg">
+
+      <!-- REPLACE EVENT 1 IMAGE 2 -->
+      <img src="images/event1-2.jpg">
+
+      <!-- REPLACE EVENT 1 IMAGE 3 -->
+      <img src="images/event1-3.jpg">
+
+      <!-- REPLACE EVENT 1 IMAGE 4 -->
+      <img src="images/event1-4.jpg">
+
+    </div>
+
+  </div>
+
+</div>
+
+
+
+
+
+<!-- ====================================================== -->
+<!-- ===================== MODAL 2 ======================== -->
+<!-- ====================================================== -->
+
+<div id="modal2" class="modal">
+
+  <div class="modal-content">
+
+    <span class="close" onclick="closeModal('modal2')">&times;</span>
+
+    <h2>SQL DATA EXTRACTION: TECHNIQUES & BEST PRACTICES</h2>
+
+    <p>
+      The session was delivered by Dr. O. Sampath, who shared valuable insights into effective and efficient data extraction using SQL. The lecture focused on essential SQL concepts such as data retrieval techniques, filtering and sorting of data, joins, subqueries, aggregate functions, and query optimization.
+    </p>
+
+    <div class="modal-gallery">
+
+      <!-- REPLACE EVENT 2 IMAGE 1 -->
+      <img src="images/event2-1.jpg">
+
+      <!-- REPLACE EVENT 2 IMAGE 2 -->
+      <img src="images/event2-2.jpg">
+
+      <!-- REPLACE EVENT 2 IMAGE 3 -->
+      <img src="images/event2-3.jpg">
+
+      <!-- REPLACE EVENT 2 IMAGE 4 -->
+      <img src="images/event2-4.jpg">
+
+    </div>
+
+  </div>
+
+</div>
+
+
+
+
+
+<!-- ====================================================== -->
+<!-- ===================== MODAL 3 ======================== -->
+<!-- ====================================================== -->
+
+<div id="modal3" class="modal">
+
+  <div class="modal-content">
+
+    <span class="close" onclick="closeModal('modal3')">&times;</span>
+
+    <h2>THE DARK SIDE OF FOG: SECURITY RISKS</h2>
+
+    <p>
+      The session was delivered by Dr. R. Sendhil, who served as the Resource Person. The talk focused on emerging security challenges in fog and distributed computing environments, including data privacy issues, attack surfaces, trust management, and real-world security threats. Dr. Sendhil also discussed mitigation strategies and best practices to handle security risks in modern distributed systems.
+    </p>
+
+    <div class="modal-gallery">
+
+      <!-- REPLACE EVENT 3 IMAGE 1 -->
+      <img src="images/event3-1.jpeg">
+
+      <!-- REPLACE EVENT 3 IMAGE 2 -->
+      <img src="images/event3-2.jpeg">
+
+      <!-- REPLACE EVENT 3 IMAGE 3 -->
+      <img src="images/event3-3.jpeg">
+
+      <!-- REPLACE EVENT 3 IMAGE 4 -->
+      <img src="images/event3-4.jpeg">
+
+    </div>
+
+  </div>
+
+</div>
+
+
+
+
+
+<!-- ====================================================== -->
+<!-- ===================== MODAL 4 ======================== -->
+<!-- ====================================================== -->
+
+<div id="modal4" class="modal">
+
+  <div class="modal-content">
+
+    <span class="close" onclick="closeModal('modal4')">&times;</span>
+
+    <h2>TECHNICAL QUIZ</h2>
+
+    <p>
+      A Technical Quiz on Cybersecurity was successfully conducted with the objective of enhancing students’ awareness and understanding of fundamental and emerging concepts in the field of cybersecurity. The event aimed to promote analytical thinking, technical knowledge, and enthusiasm towards secure computing practices.
+    </p>
+    <p>
+      All students participated actively in the quiz. The level of enthusiasm and involvement was commendable. Students demonstrated keen interest, quick thinking, and strong conceptual clarity while answering the questions. The interactive format of the quiz encouraged teamwork and boosted confidence among participants.
+
+    </p>
+
+    <div class="modal-gallery">
+
+      <!-- REPLACE EVENT 4 IMAGE 1 -->
+      <img src="images/event4-1.jpg">
+
+      <!-- REPLACE EVENT 4 IMAGE 2 -->
+      <img src="images/event4-2.jpg">
+
+      <!-- REPLACE EVENT 4 IMAGE 3 -->
+      <img src="images/event4-3.jpg">
+
+      <!-- REPLACE EVENT 4 IMAGE 4 -->
+      <img src="images/event4-4.jpg">
+
+    </div>
+
+  </div>
+
+</div>
+
+
+
+
+
+<!-- ====================================================== -->
+<!-- ===================== MODAL 5 ======================== -->
+<!-- ====================================================== -->
+
+<div id="modal5" class="modal">
+
+  <div class="modal-content">
+
+    <span class="close" onclick="closeModal('modal5')">&times;</span>
+
+    <h2>Blockchain Unlocked: Foundations, Applications and Real-Time Industry Use Cases</h2>
+
+    <p>
+      “Blockchain Unlocked: Foundations, Applications and Real-Time Industry Use Cases” was successfully conducted with the objective of introducing students to the core concepts of blockchain technology and its growing significance across various industries. The session provided a clear understanding of blockchain fundamentals, its underlying architecture, and how decentralized systems are transforming traditional processes.
+    </p>
+
+    <div class="modal-gallery">
+
+      <!-- REPLACE EVENT 5 IMAGE 1 -->
+      <img src="images/event5-1.jpg">
+
+      <!-- REPLACE EVENT 5 IMAGE 2 -->
+      <img src="images/event5-2.jpg">
+
+      <!-- REPLACE EVENT 5 IMAGE 3 -->
+      <img src="images/event5-3.jpg">
+
+      <!-- REPLACE EVENT 5 IMAGE 4 -->
+      <img src="images/event5-4.jpg">
+
+    </div>
+
+  </div>
+
+</div>
+
+
+
+
+
+<!-- ====================================================== -->
+<!-- ===================== MODAL 6 ======================== -->
+<!-- ====================================================== -->
+
+<div id="modal6" class="modal">
+
+  <div class="modal-content">
+
+    <span class="close" onclick="closeModal('modal6')">&times;</span>
+
+    <h2>Webinar Session: “Predictive Care: The Future of Health Analytics”</h2>
+
+    <p>
+     The session was delivered by an eminent Resource Person, who shared valuable insights into the rapidly evolving field of health analytics and predictive healthcare systems. The lecture focused on how data analytics, machine learning, and artificial intelligence are transforming healthcare by enabling early disease prediction, personalized treatment plans, and improved patient outcomes. The speaker also emphasized challenges such as data privacy, ethical use of medical data, and reliability of predictive models, along with best practices to address them.
+    </p>
+
+    <div class="modal-gallery">
+
+      <!-- REPLACE EVENT 6 IMAGE 1 -->
+      <img src="images/event6-1.jpeg">
+
+      <!-- REPLACE EVENT 6 IMAGE 2 -->
+      <img src="images/event6-2.jpeg">
+
+      <!-- REPLACE EVENT 6 IMAGE 3 -->
+      <img src="images/event6-3.jpg">
+
+      <!-- REPLACE EVENT 6 IMAGE 4 -->
+      <img src="images/event6-4.jpg">
+
+    </div>
+
+  </div>
+
+</div>
+
+
+
+
+
+<!-- ====================================================== -->
+<!-- ===================== MODAL 7 ======================== -->
+<!-- ====================================================== -->
+
+<div id="modal7" class="modal">
+
+  <div class="modal-content">
+
+    <span class="close" onclick="closeModal('modal7')">&times;</span>
+
+    <h2> Webinar Session: “Cloud Computing 
+for Modern Enterprises: Challenges and 
+Opportunities”  </h2>
+
+    <p>
+     The session was delivered by an eminent Resource Person, who provided in-depth insights into 
+the growing adoption of cloud computing technologies in modern enterprises. The lecture 
+highlighted how cloud platforms enable scalability, cost optimization, flexibility, and faster 
+deployment of applications across industries. The speaker explained various cloud service 
+models and deployment strategies while emphasizing their role in digital transformation. 
+Additionally, the session addressed key challenges such as data security, compliance, vendor 
+lock-in, and performance management, along with practical approaches and best practices to 
+overcome these challenges in enterprise environments.
+    </p>
+
+    <div class="modal-gallery">
+
+      <!-- REPLACE EVENT 7 IMAGE 1 -->
+      <img src="images/event7-1.jpg">
+
+      <!-- REPLACE EVENT 7 IMAGE 2 -->
+      <img src="images/event7-2.jpg">
+
+      <!-- REPLACE EVENT 7 IMAGE 3 -->
+      <img src="images/event7-3.jpg">
+
+      <!-- REPLACE EVENT 7 IMAGE 4 -->
+      <img src="images/event7-4.jpg">
+
+    </div>
+
+  </div>
+
+</div>
+  
+  <!-- JAVASCRIPT -->
+
+  <script>
+
+    function openModal(id){
+      document.getElementById(id).style.display = 'block';
+    }
+
+    function closeModal(id){
+      document.getElementById(id).style.display = 'none';
+    }
+
+    window.onclick = function(event){
+
+      let modals = document.getElementsByClassName('modal');
+
+      for(let i = 0; i < modals.length; i++){
+
+        if(event.target == modals[i]){
+          modals[i].style.display = 'none';
+        }
+
+      }
+
+    }
+
+  </script>
+
+  <!-- FOOTER -->
+
+  <footer>
+    © 2026 IEEE SMC Student Chapter | RGM College of Engineering and Technology
+  </footer>
+
+
+</body>
+</html>
+
+

@@ -1,0 +1,447 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>IEEE SMC Team | RGM College</title>
+
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&family=Inter:wght@300;400;500&display=swap" rel="stylesheet">
+
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css"/>
+
+    <style>
+        *{
+            margin:0;
+            padding:0;
+            box-sizing:border-box;
+        }
+
+        body{
+            background:#07111F;
+            color:white;
+            font-family:'Inter',sans-serif;
+        }
+
+        a{
+            text-decoration:none;
+            color:white;
+        }
+
+        img{
+            width:100%;
+            display:block;
+        }
+
+        /* NAVBAR */
+        nav{
+            width:100%;
+            height:80px;
+            display:flex;
+            justify-content:space-between;
+            align-items:center;
+            padding:0 8%;
+            background:rgba(0,0,0,0.3);
+            backdrop-filter:blur(10px);
+            position:sticky;
+            top:0;
+            z-index:1000;
+        }
+
+        .logo{
+            font-size:26px;
+            font-weight:700;
+            color:#00AEEF;
+            font-family:'Poppins',sans-serif;
+        }
+
+        nav ul{
+            display:flex;
+            gap:30px;
+            list-style:none;
+        }
+
+        nav ul li a:hover{
+            color:#00AEEF;
+        }
+
+        /* HERO */
+        .hero{
+            padding:100px 8% 70px;
+            text-align:center;
+            background:
+            radial-gradient(circle at top right,#00aeef33,transparent 40%),
+            radial-gradient(circle at bottom left,#00629b55,transparent 40%);
+        }
+
+        .hero h1{
+            font-size:55px;
+            color:#00AEEF;
+            margin-bottom:20px;
+            font-family:'Poppins',sans-serif;
+        }
+
+        .hero p{
+            max-width:850px;
+            margin:auto;
+            line-height:1.9;
+            color:#B0BEC5;
+            font-size:18px;
+        }
+
+        /* TEAM SECTION */
+        .team-section{
+            padding:80px 8%;
+        }
+
+        .team-grid{
+            display:grid;
+            grid-template-columns:repeat(4,1fr);
+            gap:25px;
+        }
+
+        .team-card{
+            background:rgba(255,255,255,0.05);
+            border-radius:20px;
+            overflow:hidden;
+            border:1px solid rgba(255,255,255,0.08);
+            transition:0.4s;
+            cursor:pointer;
+            position:relative;
+            height:320px; /* Smaller fixed height */
+            width:100%;
+        }
+
+        .team-card:hover{
+            transform:translateY(-12px);
+            border-color:#00AEEF;
+            box-shadow:0 0 20px rgba(0,174,239,0.3);
+        }
+
+        .team-image{
+            height:260px; /* Smaller image height */
+            overflow:hidden;
+            position:relative;
+        }
+
+        .team-image img{
+            height:100%;
+            object-fit:cover;
+            transition:0.4s;
+        }
+
+        .team-card:hover img{
+            transform:scale(1.08);
+        }
+
+        .team-overlay{
+            position:absolute;
+            bottom:0;
+            left:0;
+            right:0;
+            background:linear-gradient(transparent,rgba(0,0,0,0.92));
+            color:white;
+            padding:18px 15px 15px; /* Tighter padding */
+            transform:translateY(100%);
+            transition:0.4s ease;
+        }
+
+        .team-card:hover .team-overlay{
+            transform:translateY(0);
+        }
+
+        .team-name{
+            font-size:16px; /* Smaller font */
+            font-weight:600;
+            color:#00AEEF;
+            margin-bottom:3px;
+            font-family:'Poppins',sans-serif;
+            line-height:1.2;
+        }
+
+        .membership-id{
+            font-size:12px; /* Smaller font */
+            opacity:0.9;
+            line-height:1.3;
+        }
+
+        /* RESPONSIVE */
+        @media(max-width:1200px){
+            .team-grid{
+                grid-template-columns:repeat(3,1fr);
+                gap:22px;
+            }
+        }
+
+        @media(max-width:900px){
+            nav ul{
+                display:none;
+            }
+            .hero h1{
+                font-size:40px;
+            }
+            .team-grid{
+                grid-template-columns:repeat(2,1fr);
+                gap:20px;
+            }
+        }
+
+        @media(max-width:600px){
+            .team-grid{
+                grid-template-columns:1fr;
+                gap:20px;
+            }
+        }
+
+        /* FOOTER */
+        footer{
+            text-align:center;
+            padding:30px;
+            background:#050b14;
+            color:#B0BEC5;
+            margin-top:50px;
+        }
+        .team-image{
+    height:260px;
+    overflow:hidden;
+    position:relative;
+    background:#0d1727;
+}
+
+.team-image img{
+    width:100%;
+    height:100%;
+    object-fit:contain;   /* IMPORTANT CHANGE */
+    object-position:center top;
+    transition:0.4s ease;
+    padding:10px;
+    background:#0d1727;
+}
+
+.team-card:hover img{
+    transform:scale(1.03); /* Reduced zoom */
+}
+
+/* OVERLAY */
+
+.team-overlay{
+    position:absolute;
+    left:0;
+    bottom:-100%;
+    width:100%;
+    background:linear-gradient(
+        to top,
+        rgba(0,0,0,0.96),
+        rgba(0,0,0,0.75),
+        transparent
+    );
+    color:white;
+    padding:22px 18px;
+    transition:0.45s ease;
+}
+
+.team-card:hover .team-overlay{
+    bottom:0;
+}
+
+.team-name{
+    font-size:17px;
+    font-weight:600;
+    color:#00AEEF;
+    margin-bottom:5px;
+    font-family:'Poppins',sans-serif;
+}
+
+.membership-id{
+    font-size:13px;
+    color:#d6d6d6;
+    letter-spacing:0.5px;
+}
+.logo {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.logo img {
+  width: 40px;
+  height: auto;
+}
+    </style>
+</head>
+
+<body>
+    <!-- NAVBAR -->
+    <nav>
+        <div class="logo">
+      <img src="./images/logo.png" alt="IEEE SMC logo">
+    <span>IEEE SMC Society</span>
+    </div>
+        <ul>
+            <li><a href="index.html">Home</a></li>
+            <li><a href="./gallery.html">Gallery</a></li>
+            <li><a href="./Index.html#events">Events</a></li>
+            <li><a href="team.html">Team</a></li>
+        </ul>
+    </nav>
+
+    <!-- HERO -->
+    <section class="hero">
+        <h1>RGM-IEEE SMC Chapter Team Members</h1>
+        <p>Meet our dedicated team driving innovation and excellence in Systems, Man, and Cybernetics</p>
+    </section>
+
+    <!-- TEAM SECTION -->
+    <section class="team-section">
+        <div class="team-grid">
+            <!-- 14 Team Member Cards - Replace with actual images/data -->
+            <div class="team-card">
+                <div class="team-image">
+                    <img src="images/team-member-1.png" alt="Team Member 1">
+                    <div class="team-overlay">
+                        <div class="team-name">Dr. R KAVIARASAN</div>
+                        <div class="membership-id">IEEE SMC-Faculty Advisor</div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="team-card">
+                <div class="team-image">
+                    <img src="images/team-member-2.png" alt="Team Member 2">
+                    <div class="team-overlay">
+                        <div class="team-name">Harsha Vardhan Edagottu</div>
+                        <div class="membership-id">IEEE-102265020</div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="team-card">
+                <div class="team-image">
+                    <img src="images/team-member-3.png" alt="Team Member 3">
+                    <div class="team-overlay">
+                        <div class="team-name">Turra Sai Varun</div>
+                        <div class="membership-id">IEEE-102282014</div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="team-card">
+                <div class="team-image">
+                    <img src="images/team-member-4.png" alt="Team Member 4">
+                    <div class="team-overlay">
+                        <div class="team-name">Harsha Vardhini Perumala</div>
+                        <div class="membership-id">IEEE-102281072</div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="team-card">
+                <div class="team-image">
+                    <img src="images/team-member-5.png" alt="Team Member 5">
+                    <div class="team-overlay">
+                        <div class="team-name">Samiya Sarosh</div>
+                        <div class="membership-id">IEEE- 102268718</div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="team-card">
+                <div class="team-image">
+                    <img src="images/team-member-6.png" alt="Team Member 6">
+                    <div class="team-overlay">
+                        <div class="team-name">Yelagala Sai Sudheer Kumar</div>
+                        <div class="membership-id">IEEE-102267834</div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="team-card">
+                <div class="team-image">
+                    <img src="images/team-member-7.png" alt="Team Member 7">
+                    <div class="team-overlay">
+                        <div class="team-name">K Bharath Naidu</div>
+                        <div class="membership-id">IEEE-102262003</div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="team-card">
+                <div class="team-image">
+                    <img src="images/team-member-8.png" alt="Team Member 8">
+                    <div class="team-overlay">
+                        <div class="team-name">Padmini Permulla</div>
+                        <div class="membership-id">IEEE-102267952</div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="team-card">
+                <div class="team-image">
+                    <img src="images/team-member-9.png" alt="Team Member 9">
+                    <div class="team-overlay">
+                        <div class="team-name">Sunitha Chakali</div>
+                        <div class="membership-id">IEEE-102267929</div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="team-card">
+                <div class="team-image">
+                    <img src="images/team-member-10.png" alt="Team Member 10">
+                    <div class="team-overlay">
+                        <div class="team-name">Banda Sai</div>
+                        <div class="membership-id">IEEE- 102270173</div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="team-card">
+                <div class="team-image">
+                    <img src="images/team-member-11.png" alt="Team Member 11">
+                    <div class="team-overlay">
+                        <div class="team-name">G. Rajeswari</div>
+                        <div class="membership-id">IEEE-102267920</div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="team-card">
+                <div class="team-image">
+                    <img src="images/team-member-12.png" alt="Team Member 12">
+                    <div class="team-overlay">
+                        <div class="team-name">S. Rajitha </div>
+                        <div class="membership-id">IEEE-102280844</div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="team-card">
+                <div class="team-image">
+                    <img src="images/team-member-13.png" alt="Team Member 13">
+                    <div class="team-overlay">
+                        <div class="team-name">J. Sravani Reddy </div>
+                        <div class="membership-id">IEEE-102267991</div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="team-card">
+                <div class="team-image">
+                    <img src="images/team-member-14.png" alt="Team Member 14">
+                    <div class="team-overlay">
+                        <div class="team-name">G. Shiva Nandini </div>
+                        <div class="membership-id">IEEE-102280725</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- FOOTER -->
+    <footer>
+        © 2026 IEEE SMC Student Chapter | RGM College of Engineering and Technology
+    </footer>
+</body>
+</html>
